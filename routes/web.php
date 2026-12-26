@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\OrderController;
 
 Route::get('/', function () {
     return view('home');
@@ -15,11 +18,11 @@ Route::get('/register', function () {
 
 // ===== PAKET LAYANAN =====
 Route::get('/paket', function (Request $request) {
-    $paket = DB::table('paket_layanan')->orderByDesc('id')->get();
+    $paket = DB::table('services')->orderByDesc('id')->get();
     $editPaket = null;
 
     if ($request->has('edit')) {
-        $editPaket = DB::table('paket_layanan')->where('id', $request->query('edit'))->first();
+        $editPaket = DB::table('services')->where('id', $request->query('edit'))->first();
     }
 
     return view('paket', [
@@ -36,7 +39,7 @@ Route::post('/paket/simpan', function (Request $request) {
         'estimasi'   => 'nullable|string|max:50',
     ]);
 
-    DB::table('paket_layanan')->insert([
+    DB::table('services')->insert([
         'nama_paket' => $data['nama_paket'],
         'harga'      => $data['harga'],
         'satuan'     => $data['satuan'],
@@ -56,7 +59,7 @@ Route::post('/paket/update/{id}', function (Request $request, $id) {
         'estimasi'   => 'nullable|string|max:50',
     ]);
 
-    DB::table('paket_layanan')->where('id', $id)->update([
+    DB::table('services')->where('id', $id)->update([
         'nama_paket' => $data['nama_paket'],
         'harga'      => $data['harga'],
         'satuan'     => $data['satuan'],
@@ -68,7 +71,7 @@ Route::post('/paket/update/{id}', function (Request $request, $id) {
 });
 
 Route::post('/paket/hapus/{id}', function ($id) {
-    DB::table('paket_layanan')->where('id', $id)->delete();
+    DB::table('services')->where('id', $id)->delete();
     return redirect('/paket')->with('success', 'Paket layanan berhasil dihapus.');
 });
 
@@ -137,3 +140,13 @@ Route::post('/pelanggan/hapus/{id}', function ($id) {
     DB::table('pelanggan')->where('id', $id)->delete();
     return redirect('/pelanggan')->with('success', 'Data pelanggan berhasil dihapus.');
 });
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
+Route::get('/orders/{order}/struk', [OrderController::class, 'struk'])->name('orders.struk');
+
+Route::get('/expenses', [ExpenseController::class, 'index'])->name('expenses.index');
+Route::post('/expenses', [ExpenseController::class, 'store'])->name('expenses.store');
