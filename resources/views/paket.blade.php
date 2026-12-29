@@ -122,6 +122,7 @@
     <div class="nav-links">
       <a href="<?php echo url('/paket'); ?>" class="active">Paket Layanan</a>
       <a href="<?php echo url('/pelanggan'); ?>">Data Pelanggan</a>
+      <a href="<?php echo url('/orders'); ?>">Transaksi</a>
       <a href="<?php echo url('/login'); ?>">Keluar</a>
     </div>
   </nav>

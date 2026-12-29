@@ -69,6 +69,7 @@ class OrderController extends Controller
             'status_cucian' => 'required|in:antre,dicuci,disetrika,siap_ambil,selesai',
             'status_pembayaran' => 'required|in:belum_lunas,lunas',
         ]);
+        
 
         $order->update($data);
 

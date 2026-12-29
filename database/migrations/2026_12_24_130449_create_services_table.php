@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
+            $table->string('nama_paket', 100);
+            $table->integer('harga')->default(0);
+            $table->string('satuan', 20)->default('koin');
+            $table->string('estimasi', 50)->nullable();
             $table->timestamps();
         });
     }
